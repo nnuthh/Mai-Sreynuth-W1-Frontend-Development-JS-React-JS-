@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="search-input" placeholder="Search item...">
+    <ul id="items-list"></ul>
+    
+</body>
+<script>
+        let items = ["Book", "Pen", "Pencil", "Paper", "Backpack"];
+
+        function render(filterText) {
+            let ul = document.getElementById("items-list");
+            ul.innerHTML = "";
+
+            let filteredItems = items.filter(item =>
+                item.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            for (let i = 0; i < filteredItems.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = filteredItems[i];
+                ul.appendChild(li);
+            }
+        }
+
+        document.getElementById("search-input").addEventListener("input", function () {
+            render(this.value);
+        });
+
+        render("");
+    </script>
+</html>

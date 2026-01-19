@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="card">
+        <h3 id="user-name"></h3>
+        <p  id="user-role"></p>
+    </div>
+    <button id="promote-btn">Promote to Admin</button>
+    
+</body>
+<script>
+    let user = {name:"Sok", role: "Student"};
+    const username = document.querySelector("#user-name");
+    const userRole = document.querySelector("#user-role");
+    const promote = document.querySelector("#promote-btn");
+    function render(){
+        username.textContent = user.name;
+        userRole.textContent = user.role;
+    }
+    promote.addEventListener("click",()=> {
+        user.role = "Admin"
+        render();
+
+    });
+render();    
+
+</script>
+</html> 

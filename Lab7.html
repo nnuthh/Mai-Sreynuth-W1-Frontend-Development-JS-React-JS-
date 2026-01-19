@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Render Fruits</title>
+</head>
+<body>
+
+    <ul id="fruit-list"></ul>
+
+    <script>
+        let fruits = ["Apple", "Banana", "Orange", "Mango"];
+
+        function renderFruits() {
+            let ul = document.getElementById("fruit-list");
+            ul.innerHTML = ""; // clear the list
+
+            for (let i = 0; i < fruits.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = fruits[i];
+                ul.appendChild(li);
+            }
+        }
+
+        // Call the function once to display the list
+        renderFruits();
+    </script>
+
+</body>
+</html>
